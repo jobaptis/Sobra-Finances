@@ -1,5 +1,5 @@
 // Guarda a app no telemóvel para abrir sem internet.
-const CACHE = 'sobra-e6b3379951';
+const CACHE = 'sobra-81a59e0ee3';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', e => e.waitUntil(
