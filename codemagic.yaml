@@ -1,0 +1,33 @@
+# Compila a app para iPhone e envia-a para o TestFlight. Só funciona com a conta Apple Developer ativa.
+# A chave da App Store Connect guarda-se no Codemagic, nunca neste repositório.
+workflows:
+  iphone-testflight:
+    name: iPhone para TestFlight
+    instance_type: mac_mini_m2
+    max_build_duration: 45
+    working_directory: iphone
+    integrations:
+      app_store_connect: Sobra
+    environment:
+      node: 24
+      xcode: latest
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: io.github.jobaptis.sobra
+    scripts:
+      - name: Instalar
+        script: npm ci
+      - name: Preparar
+        script: npm run ios
+      - name: Número da compilação
+        script: sed -i '' "s/CURRENT_PROJECT_VERSION = [^;]*;/CURRENT_PROJECT_VERSION = $PROJECT_BUILD_NUMBER;/" ios/App/App.xcodeproj/project.pbxproj
+      - name: Assinar
+        script: xcode-project use-profiles --project ios/App/App.xcodeproj
+      - name: Compilar
+        script: xcode-project build-ipa --project ios/App/App.xcodeproj --scheme App
+    artifacts:
+      - iphone/build/ios/ipa/*.ipa
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: false

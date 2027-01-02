@@ -1,0 +1,28 @@
+{
+  "name": "sobra-iphone",
+  "version": "0.4.0",
+  "description": "Versão para iPhone da Sobra",
+  "scripts": {
+    "preparar": "node scripts/preparar.mjs",
+    "ios": "npm run preparar && cap sync ios"
+  },
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.1",
+    "esbuild": "^0.28.2"
+  },
+  "dependencies": {
+    "@aparajita/capacitor-biometric-auth": "^11.0.0",
+    "@capacitor/app": "^9.0.3",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/ios": "^9.2.1",
+    "@capacitor/local-notifications": "^9.0.1",
+    "@capacitor/share": "^9.0.3"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  }
+}

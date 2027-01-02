@@ -1,0 +1,9 @@
+{
+  "appId": "io.github.jobaptis.sobra",
+  "appName": "Sobra",
+  "webDir": "www",
+  "backgroundColor": "#12100f",
+  "ios": {
+    "contentInset": "never"
+  }
+}
