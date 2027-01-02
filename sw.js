@@ -1,6 +1,6 @@
 // Guarda a app no telemóvel para abrir sem internet.
-const CACHE = 'sobra-81a59e0ee3';
-const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
+const CACHE = 'sobra-e39cf4994f';
+const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'privacidade.html', 'fonts/instrument-sans-latin-400-normal.woff2', 'fonts/instrument-sans-latin-500-normal.woff2', 'fonts/instrument-sans-latin-600-normal.woff2', 'fonts/instrument-sans-latin-ext-400-normal.woff2', 'fonts/instrument-sans-latin-ext-500-normal.woff2', 'fonts/instrument-sans-latin-ext-600-normal.woff2', 'fonts/sofia-sans-condensed-latin-800-normal.woff2', 'fonts/sofia-sans-condensed-latin-ext-800-normal.woff2'];
 
 self.addEventListener('install', e => e.waitUntil(
   caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())
@@ -8,7 +8,7 @@ self.addEventListener('install', e => e.waitUntil(
 
 self.addEventListener('activate', e => e.waitUntil(
   caches.keys()
-    .then(ks => Promise.all(ks.filter(k => k.startsWith('sobra-') && k !== CACHE && k !== 'sobra-fontes').map(k => caches.delete(k))))
+    .then(ks => Promise.all(ks.filter(k => k.startsWith('sobra-') && k !== CACHE).map(k => caches.delete(k))))
     .then(() => self.clients.claim())
 ));
 
@@ -16,17 +16,6 @@ self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET') return;
 
-  // letras do Google: usa a cópia guardada e só vai à internet na primeira vez
-  if (url.hostname.endsWith('.googleapis.com') || url.hostname.endsWith('.gstatic.com')) {
-    e.respondWith(caches.open('sobra-fontes').then(async c => {
-      const hit = await c.match(e.request);
-      if (hit) return hit;
-      const r = await fetch(e.request);
-      if (r.ok || r.type === 'opaque') c.put(e.request, r.clone());
-      return r;
-    }));
-    return;
-  }
   if (url.origin !== location.origin) return; // taxas de câmbio: sempre em direto
 
   // ficheiros da app: versão nova se houver internet, senão a guardada

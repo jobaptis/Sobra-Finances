@@ -22,4 +22,9 @@ Substitui os ficheiros deste repositório pelos novos. O GitHub Pages atualiza o
 
 - Taxas de câmbio: Banco Central Europeu, através de [Frankfurter](https://frankfurter.dev).
 - Ícones de categoria: [Phosphor Icons](https://phosphoricons.com), licença MIT (texto em `LICENCAS.md`).
-- Letras: Instrument Sans e Sofia Sans, através do Google Fonts.
+- Letras: Instrument Sans e Sofia Sans Condensed, licença SIL OFL 1.1 (texto em `LICENCAS.md`).
+
+## Privacidade e versões
+
+- [Política de privacidade](privacidade.html)
+- [Lista de versões](CHANGELOG.md)
