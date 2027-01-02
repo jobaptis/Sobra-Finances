@@ -24,7 +24,6 @@ Substitui os ficheiros deste repositório pelos novos. O GitHub Pages atualiza o
 - Ícones de categoria: [Phosphor Icons](https://phosphoricons.com), licença MIT (texto em `LICENCAS.md`).
 - Letras: Instrument Sans e Sofia Sans Condensed, licença SIL OFL 1.1 (texto em `LICENCAS.md`).
 
-## Privacidade e versões
+## Privacidade
 
 - [Política de privacidade](privacidade.html)
-- [Lista de versões](CHANGELOG.md)
