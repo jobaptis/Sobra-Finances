@@ -1,5 +1,5 @@
 // Guarda a app no telemóvel para abrir sem internet.
-const CACHE = 'sobra-284170b26c';
+const CACHE = 'sobra-76dcf53922';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'privacidade.html', 'fonts/instrument-sans-latin-400-normal.woff2', 'fonts/instrument-sans-latin-500-normal.woff2', 'fonts/instrument-sans-latin-600-normal.woff2', 'fonts/instrument-sans-latin-ext-400-normal.woff2', 'fonts/instrument-sans-latin-ext-500-normal.woff2', 'fonts/instrument-sans-latin-ext-600-normal.woff2', 'fonts/sofia-sans-condensed-latin-800-normal.woff2', 'fonts/sofia-sans-condensed-latin-ext-800-normal.woff2'];
 
 self.addEventListener('install', e => e.waitUntil(
